@@ -1,6 +1,6 @@
 [tools]
 cosign = "3.1.6"
 go = "1.27.5"
-golangci-lint = "2.15.0"
+golangci-lint = "2.16.0"
 goreleaser = "2.20.5"
 syft = "1.57.2"
