@@ -16,10 +16,12 @@ func Test_should_have_correct_paths_related_to_root(t *testing.T) {
 
 	file, err := root.File("folder")
 	require.NoError(t, err)
+	anotherFile, err := root.File("hello.md")
+	require.NoError(t, err)
 
 	// When
 	var buf bytes.Buffer
-	err = filesystem.WriteZipArchive(&buf, file)
+	err = filesystem.WriteZipArchive(&buf, file, anotherFile)
 	require.NoError(t, err)
 
 	// Then
@@ -37,6 +39,7 @@ func Test_should_have_correct_paths_related_to_root(t *testing.T) {
 		"folder/folderInFolder/",
 		"folder/folderInFolder/a.yaml",
 		"folder/folderInFolder/b.yaml",
+		"hello.md",
 	}
 
 	assert.ElementsMatch(t, expectedFileNames, actualFileNames)

@@ -12,9 +12,17 @@ func Test_human_readable_bytes(t *testing.T) {
 		size              int64
 		expectedHumanSize string
 	}{
+		"zero": {
+			size:              0,
+			expectedHumanSize: "0 B",
+		},
 		"B": {
 			size:              1,
 			expectedHumanSize: "1 B",
+		},
+		"kB": {
+			size:              1_000,
+			expectedHumanSize: "1 kB",
 		},
 		"MB": {
 			size:              5_000_000,
